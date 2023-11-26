@@ -42,7 +42,7 @@ README.md
   
   Compose file must includes both front-end and back-end, along with all necessary databases.
 
-  See [cd-compose-deployment/showcases/compose.yml](https://github.com/CleverseAcademy/cd-compose-deployment/blob/6290663687d35de64b61a93a03fd99985ce9eec5/showcases/compose.yml) for a reference.
+  See [cd-compose-deployment/showcases/compose.yml](https://github.com/CleverseAcademy/cd-compose-deployment/blob/main/showcases/compose.yml) for a reference.
 ### 2. Test by spin up a compose system to see if things goes as expected 
 
 ```sh
