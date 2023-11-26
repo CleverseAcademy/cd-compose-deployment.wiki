@@ -398,9 +398,9 @@ The result of two `npx @cloud-bombard/deployment-cli@0.0.10` runs above should l
 ## Organization secrets
 | Name | Description | Where to get | Example |
 | --- | --- | --- | --- |
-| `DOCKERHUB_TOKEN` | Docker Hub Personal Access Token | https://hub.docker.com/settings/security | dckr_pat_6DiLWimTRM57LdlfmGBhvV8PZic |
+| `DOCKERHUB_TOKEN` | Docker Hub Personal Access Token | https://hub.docker.com/settings/security | dckr_pat_*...secrets...* |
 | `CD_HOST` | Server Instance IP Address | Cloud provider, e.g. AWS. | 45.67.171.129 |
-| `CD_CLI_PRIVATE_KEY_PEM` | Deployment private key generated from [Part Three: Step 2](#2-generate-a-deployment-key-pair) | `ssh -i $SSH_PRIVATE_KEY root@$INSTANCE_IP "cat ~/production/cd_priv.pem" \| pbcopy` | -----BEGIN PRIVATE KEY----- <br /> MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgUnA8SBK/BNEmE0TY <br />6pg6apfDM3U431LRie2jlTmeR5KhRANCAAROW8YJ1dCptu5is8kIBQQqp0W3Vvm0<br />UsqttpI0cBmmiYU9uXhepn25olgKkSQi1+UmFX66FTtv7YSZStuF+1+p<br />-----END PRIVATE KEY----- |
+| `CD_CLI_PRIVATE_KEY_PEM` | Deployment private key generated from [Part Three: Step 2](#2-generate-a-deployment-key-pair) | `ssh -i $SSH_PRIVATE_KEY root@$INSTANCE_IP "cat ~/production/cd_priv.pem" \| pbcopy` | -----BEGIN PRIVATE KEY-----<br />*<secrets>...secrets...</secrets>*<br />-----END PRIVATE KEY----- |
 
 
 ## Organization variables
