@@ -299,7 +299,7 @@ echo "PROJECT_NAME=$PROJECT_NAME" >> .env.prod
 ### 5. Secure copy `compose.yml`, `.env.prod`, and `secrets/*` from local to a remote instance
 
 ```sh
-scp -i $SSH_PRIVATE_KEY -r compose.yml .env.prod secrets root@$INSTANCE_IP:~/production
+scp -i $SSH_PRIVATE_KEY -r compose.yml .env.prod secrets admin@$INSTANCE_IP:~/production
 ```
 
 ## Back to remote instance again
@@ -319,7 +319,7 @@ For most relational database, e.g. PostgreSQL, it's necessary to setup schema be
 Use the following command to setup the database schema with `prisma db push`
 
 ```sh
-docker compose run api npx --yes prisma db push
+docker compose --env-file=.env.prod run api npx --yes prisma db push
 ```
 
 The result should be look like screenshot below:
@@ -348,7 +348,7 @@ Let's browse your website to see if things work as expected.
 
 1. Setup deployment private key locally by run the following command:
     ```sh
-    export CD_CLI_PRIVATE_KEY_PEM=$(ssh -i $SSH_PRIVATE_KEY root@$INSTANCE_IP "cat ~/production/cd_priv.pem")
+    export CD_CLI_PRIVATE_KEY_PEM=$(ssh -i $SSH_PRIVATE_KEY admin@$INSTANCE_IP "cat ~/production/cd_priv.pem")
     ```
 2. Use `@cloud-bombard/deployment-cli@0.0.10` to test connectivity between the deployment service and client by run the following command:
     ```sh
@@ -400,7 +400,7 @@ The result of two `npx @cloud-bombard/deployment-cli@0.0.10` runs above should l
 | --- | --- | --- | --- |
 | `DOCKERHUB_TOKEN` | Docker Hub Personal Access Token | https://hub.docker.com/settings/security | dckr_pat_*...secrets...* |
 | `CD_HOST` | Server Instance IP Address | Cloud provider, e.g. AWS. | 45.67.171.129 |
-| `CD_CLI_PRIVATE_KEY_PEM` | Deployment private key generated from [Part Three: Step 2](#2-generate-a-deployment-key-pair) | `ssh -i $SSH_PRIVATE_KEY root@$INSTANCE_IP "cat ~/production/cd_priv.pem" \| pbcopy` | -----BEGIN PRIVATE KEY-----<br />*<secrets>...secrets...</secrets>*<br />-----END PRIVATE KEY----- |
+| `CD_CLI_PRIVATE_KEY_PEM` | Deployment private key generated from [Part Three: Step 2](#2-generate-a-deployment-key-pair) | `ssh -i $SSH_PRIVATE_KEY admin@$INSTANCE_IP "cat ~/production/cd_priv.pem" \| pbcopy` | -----BEGIN PRIVATE KEY-----<br />*<secrets>...secrets...</secrets>*<br />-----END PRIVATE KEY----- |
 
 
 ## Organization variables
