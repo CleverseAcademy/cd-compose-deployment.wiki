@@ -1,5 +1,5 @@
 # Part One: docker-related scripts
-### 1. Create `Dockerfile`, `.dockerignore`, and `compose.yml` 
+### 1. Create `Dockerfile`, `.dockerignore`, `.env.prod`, and `compose.yml` 
 
 - `.dockerignore`
 
@@ -43,6 +43,13 @@ README.md
   Compose file must includes both front-end and back-end, along with all necessary databases.
 
   See [cd-compose-deployment/showcases/compose.yml](https://github.com/CleverseAcademy/cd-compose-deployment/blob/main/showcases/compose.yml) for a reference.
+
+- `.env.prod`
+  ```
+  DOCKERHUB_USERNAME=<your Docker Hub username>
+  PROJECT_NAME=<project name>
+  ```
+
 ### 2. Test by spin up a compose system to see if things goes as expected 
 
 ```sh
@@ -149,7 +156,7 @@ secrets:
 
 Then run:
 ```sh
-docker compose up
+docker compose --env-file=.env.prod up
 ```
 
 The outcome should be the same as a previous run.
@@ -262,15 +269,8 @@ Generate cryptographic elliptic curve *P-256* key pair for the `deployer` servic
   ![production folder structure](images/prod-production-ls.png)
 
 ## At a local machine
-### 3. Create `.env.prod` file
-Copy your `DOCKERHUB_USERNAME`, `PROJECT_NAME` variables into `.env.prod` using the following command:
 
-```sh
-echo "DOCKERHUB_USERNAME=$DOCKERHUB_USERNAME" >> .env.prod
-echo "PROJECT_NAME=$PROJECT_NAME" >> .env.prod
-```
-
-### 4. Add a deployment service to the `compose.yml`
+### 3. Add a deployment service to the `compose.yml`
    - Under a `services:` section, add a `deployer` service
 
       ```yaml
@@ -296,7 +296,7 @@ echo "PROJECT_NAME=$PROJECT_NAME" >> .env.prod
           file: cd_public.pem
       ```
     
-### 5. Secure copy `compose.yml`, `.env.prod`, and `secrets/*` from local to a remote instance
+### 4. Secure copy `compose.yml`, `.env.prod`, and `secrets/*` from local to a remote instance
 
 ```sh
 scp -i $SSH_PRIVATE_KEY -r compose.yml .env.prod secrets admin@$INSTANCE_IP:~/production
@@ -304,7 +304,7 @@ scp -i $SSH_PRIVATE_KEY -r compose.yml .env.prod secrets admin@$INSTANCE_IP:~/pr
 
 ## Back to remote instance again
 
-### 6. Set `PRODUCTION_DIR` environment variable before start a full-fledged system
+### 5. Set `PRODUCTION_DIR` environment variable before start a full-fledged system
 
 set `PRODUCTION_DIR` environment variables in remote instance with the following command:
 
@@ -312,7 +312,7 @@ set `PRODUCTION_DIR` environment variables in remote instance with the following
 echo "PRODUCTION_DIR=$(pwd)" >> .env.prod
 ```
 
-### 7. (Optional) `prisma db push` setup
+### 6. (Optional) `prisma db push` setup
 
 For most relational database, e.g. PostgreSQL, it's necessary to setup schema before running our application.
 
@@ -326,7 +326,7 @@ The result should be look like screenshot below:
 
 ![Alt text](images/prod-db-push.png)
 
-### 8. Then start the compose system with an `--env-file` flag 
+### 7. Then start the compose system with an `--env-file` flag 
 ```sh
 docker compose --env-file=.env.prod up
 ```
@@ -335,7 +335,7 @@ The result should be look like this:
 ![production expected compose result](images/prod-compose-expected.png)
 
 ## Let's get back to the local machine
-### 9. Test your deployment from a local browser
+### 8. Test your deployment from a local browser
 
 Let's browse your website to see if things work as expected.
 
@@ -344,7 +344,7 @@ Let's browse your website to see if things work as expected.
 | **Front-End:** `webpage` | `TCP/80` | http://`server_ip` | http://45.76.181.219/
 | **Back-End:** `api` | `TCP/8080` | http://`server_ip`:8080 | http://45.76.181.219:8080/
 
-### 10. Test if deployment service is running properly
+### 9. Test if deployment service is running properly
 
 1. Setup deployment private key locally by run the following command:
     ```sh
@@ -359,7 +359,7 @@ Let's browse your website to see if things work as expected.
     ![cloud bombard next-deployment result](images/next-deployment-1.png)
 
 
-### 11. (Optional) Deploy a new image to an existing service from local
+### 10. (Optional) Deploy a new image to an existing service from local
 
 Let's say we found that `cloudiana/learnhub-web:0.0.1` is not properly configured for remote host API. so we need to build a new image again.
 
